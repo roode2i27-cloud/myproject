@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعدي الذكي ✨</title>
+    <style>
+        /* الألوان - اخترت درجات سماوي هادئة مع الأسود */
+        :root {
+            --bg-black: #121212;
+            --card-gray: #1e1e1e;
+            --main-blue: #3a86ff;
+            --soft-sky: #80d4ff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل العلوي */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--main-blue);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--soft-sky);
+        }
+
+        .auth-buttons button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--soft-sky);
+            border: 1px solid var(--soft-sky);
+            margin-left: 10px;
+        }
+
+        .btn-signup {
+            background: var(--main-blue);
+            color: white;
+            border: none;
+        }
+
+        .btn-signup:hover {
+            background: var(--soft-sky);
+        }
+
+        /* المحتوى الأساسي */
+        .main-content {
+            flex: 1;
+            max-width: 800px;
+            margin: 30px auto;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text h1 {
+            color: var(--soft-sky);
+            font-size: 1.8rem;
+        }
+
+        /* صندوق المحادثة */
+        .chat-box {
+            background-color: var(--card-gray);
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #86eafa;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 12px;
+            max-width: 80%;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: #2d2d2d;
+            color: var(--soft-sky);
+            border-right: 3px solid var(--soft-sky);
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--main-blue);
+            color: white;
+        }
+
+        /* منطقة الإدخال */
+        .input-area {
+            width: 100%;
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 1px solid #444;
+            background: #252525;
+            color: white;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--soft-sky);
+        }
+
+        .send-btn {
+            background-color: var(--soft-sky);
+            border: none;
+            padding: 0 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .send-btn:hover {
+            opacity: 0.9;
+        }
+        /* النوافذ المنبثقة (Login/Signup) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background: var(--card-gray);
+            margin: 15% auto;
+            padding: 25px;
+            width: 320px;
+            border-radius: 15px;
+            border: 1px solid var(--main-blue);
+            text-align: center;
+        }
+
+        .modal-content h2 { color: var(--soft-sky); margin-bottom: 15px; }
+
+        .modal-content input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #90e7ff;
+            background: #121212;
+            color: white;
+        }
+
+        /* التذييل */
+        footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">مساعدي الذكي ✨</div>
+        <div class="auth-buttons">
+            <button class="btn-login" onclick="openModal()">تسجيل دخول</button>
+            <button class="btn-signup" onclick="openModal()">إنشاء حساب</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="welcome-text">
+            <h1>أهلاً بك في موقعي البسيط</h1>
+            <p>هذا الموقع صممته عشان يساعدك تلاقي حلول لمشاكلك وتتفاعل مع ذكاءاصطناعي بسيط.</p>
+        </div>
+
+        <div class="chat-box" id="chatDisplay">
+            <div class="message bot-message">
+                مرحباً! أنا "مساعدك" الخاص، كيف أقدر أساعدك اليوم؟
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userMsg" placeholder="اكتب سؤالك هنا..." onkeypress="checkKey(event)">
+            <button class="send-btn" onclick="handleSend()">إرسال</button>
+        </div>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2>هااايووو</h2>
+            <input type="text" placeholder="الاسم أو الإيميل">
+            <input type="password" placeholder="كلمة المرور">
+            <button class="btn-signup" style="width: 100%; margin-top: 10px;" onclick="closeModal()">دخول</button>
+            <p style="font-size: 0.8rem; cursor: pointer; margin-top: 10px;" onclick="closeModal()">إغلاق</p>
+        </div>
+    </div>
+
+    <footer>
+        صُمم بكل حب بواسطة [رودي] - طالبة بالثانوية &copy; 2026
+    </footer>
+
+    <script>
+        // وظيفة إرسال الرسالة
+        function handleSend() {
+            const input = document.getElementById('userMsg');
+            const display = document.getElementById('chatDisplay');
+
+            if (input.value.trim() !== "") {
+                // رسالة المستخدم
+                let userDiv = document.createElement('div');
+                userDiv.className = 'message user-message';
+                userDiv.innerText = input.value;
+                display.appendChild(userDiv);
+
+                const userText = input.value;
+                input.value = ""; // مسح الحقل بعد الإرسال
+                display.scrollTop = display.scrollHeight; // نزول تلقائي للأسفل
+
+                // رد المساعد (بعد ثانية واحدة)
+                setTimeout(() => {
+                    let botDiv = document.createElement('div');
+                    botDiv.className = 'message bot-message';
+                    botDiv.innerHTML = جالسة أفكر في سؤالك "<strong>${userText}</strong>".. لحظة وحدة وأعطيك الحل!;
+                    display.appendChild(botDiv);
+                    display.scrollTop = display.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // إرسال عند ضغط Enter
+        function checkKey(e) {
+            if (e.key === 'Enter') handleSend();
+        }
+
+        // فتح وإغلاق النوافذ المنبثقة
+        function openModal() {
+            document.getElementById('authModal').style.display = 'block';
+        }
